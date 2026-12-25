@@ -1,12 +1,26 @@
-
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ĐẤU TRƯỜNG TRI THỨC – CHINH PHỤC CUỐI KÌ I (KHTN 9)</title>
+  <title>ĐẤU TRƯỜNG TRI THỨC & VŨ TRỤ 3D – KHTN 9</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
-    :root {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #070b1e;
+      color: #f4f8ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-hidden { display: none !important; }
+
+    /* ==================== PHẦN 1: ĐẤU TRƯỜNG TRI THỨC ==================== */
+    #arenaApp {
       --bg-deep: #070b1e;
       --bg-stage: #0e1638;
       --panel: rgba(18, 28, 68, 0.88);
@@ -18,12 +32,7 @@
       --red: #ff5757;
       --text: #f4f8ff;
       --muted: #a6b8e0;
-    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background:
         radial-gradient(circle at 20% 15%, rgba(45, 226, 255, 0.18), transparent 40%),
         radial-gradient(circle at 80% 15%, rgba(255, 77, 141, 0.18), transparent 42%),
@@ -31,13 +40,12 @@
         linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-stage) 55%, #090d24 100%);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
-    /* Spotlights */
-    .stage-lights {
+    #arenaApp .stage-lights {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -47,7 +55,7 @@
         conic-gradient(from 195deg at 88% 0%, transparent 0deg, rgba(255,209,71,0.08) 12deg, transparent 25deg);
     }
 
-    header.topbar {
+    #arenaApp header.topbar {
       position: relative;
       z-index: 5;
       display: flex;
@@ -61,12 +69,12 @@
       flex-wrap: wrap;
     }
 
-    .brand {
+    #arenaApp .brand {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-    .brand-badge {
+    #arenaApp .brand-badge {
       width: 48px;
       height: 48px;
       border-radius: 14px;
@@ -75,8 +83,9 @@
       place-items: center;
       font-size: 26px;
       box-shadow: 0 0 20px rgba(45, 226, 255, 0.45);
+      flex-shrink: 0;
     }
-    .brand h1 {
+    #arenaApp .brand h1 {
       font-size: clamp(18px, 2.1vw, 26px);
       letter-spacing: 0.6px;
       background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
@@ -84,19 +93,19 @@
       -webkit-text-fill-color: transparent;
       font-weight: 800;
     }
-    .brand p {
+    #arenaApp .brand p {
       font-size: 13px;
       color: var(--muted);
     }
 
-    .top-actions {
+    #arenaApp .top-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .round-pill {
+    #arenaApp .round-pill {
       padding: 8px 16px;
       border-radius: 999px;
       background: rgba(255, 209, 71, 0.14);
@@ -106,7 +115,7 @@
       font-size: 15px;
     }
 
-    button.btn {
+    #arenaApp button.btn {
       border: none;
       cursor: pointer;
       font-family: inherit;
@@ -120,18 +129,17 @@
       justify-content: center;
       gap: 8px;
     }
-    button.btn:hover:not(:disabled) { transform: translateY(-2px); }
-    button.btn:active:not(:disabled) { transform: translateY(0); }
-    button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    #arenaApp button.btn:hover:not(:disabled) { transform: translateY(-2px); }
+    #arenaApp button.btn:active:not(:disabled) { transform: translateY(0); }
+    #arenaApp button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-cyan { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; box-shadow: 0 4px 18px rgba(0, 180, 255, 0.35); }
-    .btn-gold { background: linear-gradient(135deg, #ffd147, #ff9900); color: #1a1200; box-shadow: 0 4px 18px rgba(255, 190, 40, 0.35); }
-    .btn-green { background: linear-gradient(135deg, #2ee59d, #0da574); color: #05261a; }
-    .btn-red { background: linear-gradient(135deg, #ff6b6b, #d63031); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.09); color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+    #arenaApp .btn-cyan { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; box-shadow: 0 4px 18px rgba(0, 180, 255, 0.35); }
+    #arenaApp .btn-gold { background: linear-gradient(135deg, #ffd147, #ff9900); color: #1a1200; box-shadow: 0 4px 18px rgba(255, 190, 40, 0.35); }
+    #arenaApp .btn-green { background: linear-gradient(135deg, #2ee59d, #0da574); color: #05261a; }
+    #arenaApp .btn-red { background: linear-gradient(135deg, #ff6b6b, #d63031); color: #fff; }
+    #arenaApp .btn-ghost { background: rgba(255,255,255,0.09); color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
 
-    /* Scoreboard Strip */
-    .scoreboard {
+    #arenaApp .scoreboard {
       position: relative;
       z-index: 4;
       display: grid;
@@ -140,7 +148,7 @@
       padding: 14px 24px 8px;
     }
 
-    .team-card {
+    #arenaApp .team-card {
       position: relative;
       background: var(--panel);
       border: 2px solid rgba(255,255,255,0.14);
@@ -152,13 +160,13 @@
       transition: all 0.25s ease;
       cursor: pointer;
     }
-    .team-card.active {
+    #arenaApp .team-card.active {
       border-color: var(--gold);
       box-shadow: 0 0 26px rgba(255, 209, 71, 0.45);
       transform: translateY(-2px);
       background: linear-gradient(135deg, rgba(255, 209, 71, 0.18), rgba(18, 28, 68, 0.95));
     }
-    .team-card.active::after {
+    #arenaApp .team-card.active::after {
       content: "ĐANG THI ĐẤU";
       position: absolute;
       top: -10px;
@@ -170,10 +178,10 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .team-info { display: flex; flex-direction: column; gap: 4px; }
-    .team-name { font-size: clamp(16px, 1.5vw, 20px); font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .team-lifelines { display: flex; gap: 6px; font-size: 12px; }
-    .ll-tag {
+    #arenaApp .team-info { display: flex; flex-direction: column; gap: 4px; }
+    #arenaApp .team-name { font-size: clamp(16px, 1.5vw, 20px); font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    #arenaApp .team-lifelines { display: flex; gap: 6px; font-size: 12px; }
+    #arenaApp .ll-tag {
       padding: 2px 7px;
       border-radius: 6px;
       background: rgba(45,226,255,0.16);
@@ -181,16 +189,15 @@
       color: var(--cyan);
       font-weight: 700;
     }
-    .ll-tag.used { opacity: 0.28; text-decoration: line-through; }
-    .team-score {
+    #arenaApp .ll-tag.used { opacity: 0.28; text-decoration: line-through; }
+    #arenaApp .team-score {
       font-size: clamp(26px, 2.5vw, 36px);
       font-weight: 900;
       color: var(--gold);
       text-shadow: 0 0 12px rgba(255, 209, 71, 0.4);
     }
 
-    /* Main Stage */
-    main.stage {
+    #arenaApp main.stage {
       position: relative;
       z-index: 4;
       flex: 1;
@@ -202,14 +209,14 @@
       width: 100%;
       margin: 0 auto;
     }
-    main.stage.with-teacher {
+    #arenaApp main.stage.with-teacher {
       grid-template-columns: 1fr 340px;
     }
     @media (max-width: 1050px) {
-      main.stage.with-teacher { grid-template-columns: 1fr; }
+      #arenaApp main.stage.with-teacher { grid-template-columns: 1fr; }
     }
 
-    .card-stage {
+    #arenaApp .card-stage {
       background: var(--panel);
       border: 2px solid var(--border);
       border-radius: 22px;
@@ -223,17 +230,16 @@
       overflow: hidden;
     }
 
-    /* Setup Screen */
-    .setup-grid {
+    #arenaApp .setup-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 24px;
       align-items: start;
     }
-    @media (max-width: 860px) { .setup-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { #arenaApp .setup-grid { grid-template-columns: 1fr; } }
 
-    .team-inputs { display: grid; gap: 12px; margin-top: 14px; }
-    .team-input-row {
+    #arenaApp .team-inputs { display: grid; gap: 12px; margin-top: 14px; }
+    #arenaApp .team-input-row {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -242,7 +248,7 @@
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.12);
     }
-    .team-input-row input {
+    #arenaApp .team-input-row input {
       flex: 1;
       background: transparent;
       border: none;
@@ -252,17 +258,16 @@
       outline: none;
     }
 
-    .round-overview-list { display: grid; gap: 10px; margin-top: 12px; }
-    .round-overview-item {
+    #arenaApp .round-overview-list { display: grid; gap: 10px; margin-top: 12px; }
+    #arenaApp .round-overview-item {
       padding: 12px 14px;
       border-radius: 12px;
       background: rgba(45, 226, 255, 0.08);
       border-left: 4px solid var(--cyan);
     }
-    .round-overview-item strong { color: var(--gold); display: block; margin-bottom: 3px; }
+    #arenaApp .round-overview-item strong { color: var(--gold); display: block; margin-bottom: 3px; }
 
-    /* Question Header & Timer */
-    .q-header {
+    #arenaApp .q-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -271,8 +276,8 @@
       border-bottom: 1px solid rgba(255,255,255,0.14);
       flex-wrap: wrap;
     }
-    .q-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .badge {
+    #arenaApp .q-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    #arenaApp .badge {
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 14px;
@@ -281,13 +286,13 @@
       border: 1px solid var(--cyan);
       color: var(--cyan);
     }
-    .badge-topic {
+    #arenaApp .badge-topic {
       background: rgba(255,77,141,0.16);
       border-color: var(--pink);
       color: #ff94bb;
     }
 
-    .timer-box {
+    #arenaApp .timer-box {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -296,40 +301,39 @@
       border-radius: 999px;
       border: 2px solid var(--cyan);
     }
-    .timer-box.danger {
+    #arenaApp .timer-box.danger {
       border-color: var(--red);
-      animation: pulse 0.7s infinite;
+      animation: arenaPulse 0.7s infinite;
     }
-    .timer-num {
+    #arenaApp .timer-num {
       font-size: 30px;
       font-weight: 900;
       min-width: 52px;
       text-align: center;
       color: var(--gold);
     }
-    @keyframes pulse {
+    @keyframes arenaPulse {
       0%, 100% { box-shadow: 0 0 10px rgba(255,87,87,0.4); }
       50% { box-shadow: 0 0 26px rgba(255,87,87,0.9); }
     }
 
-    /* Question Body */
-    .q-body {
+    #arenaApp .q-body {
       margin: 18px 0;
       display: grid;
       gap: 18px;
     }
-    .q-body.has-visual {
+    #arenaApp .q-body.has-visual {
       grid-template-columns: 1.35fr 0.85fr;
       align-items: center;
     }
-    @media (max-width: 850px) { .q-body.has-visual { grid-template-columns: 1fr; } }
+    @media (max-width: 850px) { #arenaApp .q-body.has-visual { grid-template-columns: 1fr; } }
 
-    .q-text {
+    #arenaApp .q-text {
       font-size: clamp(22px, 2.2vw, 30px);
       line-height: 1.45;
       font-weight: 700;
     }
-    .q-visual {
+    #arenaApp .q-visual {
       background: rgba(7, 11, 30, 0.85);
       border: 1.5px solid rgba(45,226,255,0.35);
       border-radius: 16px;
@@ -339,17 +343,16 @@
       align-items: center;
       justify-content: center;
     }
-    .q-visual svg { max-width: 100%; height: auto; }
+    #arenaApp .q-visual svg { max-width: 100%; height: auto; }
 
-    /* Options & Inputs */
-    .options-grid {
+    #arenaApp .options-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
-    @media (max-width: 720px) { .options-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { #arenaApp .options-grid { grid-template-columns: 1fr; } }
 
-    .opt-btn {
+    #arenaApp .opt-btn {
       text-align: left;
       padding: 16px 20px;
       border-radius: 16px;
@@ -364,12 +367,12 @@
       gap: 14px;
       transition: all 0.2s ease;
     }
-    .opt-btn:hover:not(:disabled) {
+    #arenaApp .opt-btn:hover:not(:disabled) {
       border-color: var(--cyan);
       background: rgba(45, 226, 255, 0.14);
       transform: translateY(-2px);
     }
-    .opt-btn .opt-key {
+    #arenaApp .opt-btn .opt-key {
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -380,32 +383,32 @@
       font-weight: 900;
       flex-shrink: 0;
     }
-    .opt-btn.selected {
+    #arenaApp .opt-btn.selected {
       border-color: var(--gold);
       background: rgba(255, 209, 71, 0.2);
       box-shadow: 0 0 18px rgba(255,209,71,0.3);
     }
-    .opt-btn.correct {
+    #arenaApp .opt-btn.correct {
       border-color: var(--green);
       background: rgba(46, 229, 157, 0.24);
       box-shadow: 0 0 22px rgba(46,229,157,0.45);
     }
-    .opt-btn.wrong {
+    #arenaApp .opt-btn.wrong {
       border-color: var(--red);
       background: rgba(255, 87, 87, 0.22);
     }
-    .opt-btn.eliminated {
+    #arenaApp .opt-btn.eliminated {
       opacity: 0.22;
       pointer-events: none;
     }
 
-    .short-answer-box {
+    #arenaApp .short-answer-box {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
       align-items: center;
     }
-    .short-answer-box input {
+    #arenaApp .short-answer-box input {
       flex: 1;
       min-width: 240px;
       padding: 16px 20px;
@@ -418,15 +421,14 @@
       outline: none;
     }
 
-    /* Round 2 Tile Grid */
-    .tile-grid {
+    #arenaApp .tile-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin: 20px 0;
     }
-    @media (max-width: 720px) { .tile-grid { grid-template-columns: repeat(2, 1fr); } }
-    .tile-btn {
+    @media (max-width: 720px) { #arenaApp .tile-grid { grid-template-columns: repeat(2, 1fr); } }
+    #arenaApp .tile-btn {
       padding: 26px 14px;
       border-radius: 18px;
       background: linear-gradient(145deg, rgba(45,226,255,0.16), rgba(99,102,241,0.2));
@@ -436,20 +438,19 @@
       text-align: center;
       transition: all 0.2s ease;
     }
-    .tile-btn:hover:not(:disabled) { transform: scale(1.04); box-shadow: 0 0 24px rgba(45,226,255,0.4); }
-    .tile-btn:disabled { opacity: 0.28; cursor: not-allowed; filter: grayscale(1); }
-    .tile-num { font-size: 36px; font-weight: 900; color: var(--gold); }
-    .tile-type { font-size: 14px; color: var(--cyan); font-weight: 700; margin-top: 6px; }
+    #arenaApp .tile-btn:hover:not(:disabled) { transform: scale(1.04); box-shadow: 0 0 24px rgba(45,226,255,0.4); }
+    #arenaApp .tile-btn:disabled { opacity: 0.28; cursor: not-allowed; filter: grayscale(1); }
+    #arenaApp .tile-num { font-size: 36px; font-weight: 900; color: var(--gold); }
+    #arenaApp .tile-type { font-size: 14px; color: var(--cyan); font-weight: 700; margin-top: 6px; }
 
-    /* Lifelines & Betting */
-    .lifeline-bar {
+    #arenaApp .lifeline-bar {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
       margin-top: 10px;
     }
-    .star-active-banner {
+    #arenaApp .star-active-banner {
       background: linear-gradient(90deg, rgba(255,209,71,0.25), rgba(255,77,141,0.25));
       border: 1.5px solid var(--gold);
       color: var(--gold);
@@ -461,7 +462,7 @@
       gap: 8px;
     }
 
-    .bet-box {
+    #arenaApp .bet-box {
       display: flex;
       gap: 12px;
       align-items: center;
@@ -472,7 +473,7 @@
       border: 1.5px dashed var(--gold);
       margin-bottom: 14px;
     }
-    .bet-chip {
+    #arenaApp .bet-chip {
       padding: 10px 22px;
       border-radius: 12px;
       border: 2px solid var(--gold);
@@ -482,24 +483,23 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .bet-chip.selected { background: var(--gold); color: #1d1400; }
+    #arenaApp .bet-chip.selected { background: var(--gold); color: #1d1400; }
 
-    /* Answer Explanation Box (Hidden until revealed!) */
-    .reveal-box {
+    #arenaApp .reveal-box {
       margin-top: 14px;
       padding: 16px 20px;
       border-radius: 14px;
       background: rgba(46, 229, 157, 0.14);
       border: 2px solid var(--green);
       display: none;
-      animation: fadeIn 0.3s ease;
+      animation: arenaFadeIn 0.3s ease;
     }
-    .reveal-box.show { display: block; }
-    .reveal-box h4 { color: var(--green); font-size: 18px; margin-bottom: 6px; }
-    .reveal-box p { font-size: 17px; line-height: 1.5; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #arenaApp .reveal-box.show { display: block; }
+    #arenaApp .reveal-box h4 { color: var(--green); font-size: 18px; margin-bottom: 6px; }
+    #arenaApp .reveal-box p { font-size: 17px; line-height: 1.5; }
+    @keyframes arenaFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .hint-box {
+    #arenaApp .hint-box {
       margin-top: 10px;
       padding: 12px 16px;
       border-radius: 12px;
@@ -509,10 +509,9 @@
       font-weight: 700;
       display: none;
     }
-    .hint-box.show { display: block; }
+    #arenaApp .hint-box.show { display: block; }
 
-    /* Teacher Control Panel */
-    aside.teacher-panel {
+    #arenaApp aside.teacher-panel {
       background: rgba(10, 16, 42, 0.95);
       border: 2px solid var(--pink);
       border-radius: 22px;
@@ -523,8 +522,8 @@
       height: fit-content;
       box-shadow: 0 12px 35px rgba(255, 77, 141, 0.2);
     }
-    aside.teacher-panel.hidden { display: none; }
-    .teacher-title {
+    #arenaApp aside.teacher-panel.hidden { display: none; }
+    #arenaApp .teacher-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -534,16 +533,16 @@
       border-bottom: 1px solid rgba(255,255,255,0.14);
       padding-bottom: 10px;
     }
-    .tp-section {
+    #arenaApp .tp-section {
       background: rgba(255,255,255,0.04);
       border-radius: 12px;
       padding: 10px 12px;
       display: grid;
       gap: 8px;
     }
-    .tp-section label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 800; }
-    .tp-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tp-btn {
+    #arenaApp .tp-section label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 800; }
+    #arenaApp .tp-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    #arenaApp .tp-btn {
       flex: 1;
       padding: 8px 10px;
       font-size: 13px;
@@ -554,8 +553,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tp-btn:hover { background: rgba(255,255,255,0.18); }
-    .tp-team-adj {
+    #arenaApp .tp-btn:hover { background: rgba(255,255,255,0.18); }
+    #arenaApp .tp-team-adj {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -563,7 +562,7 @@
       font-size: 14px;
       font-weight: 700;
     }
-    .tp-mini {
+    #arenaApp .tp-mini {
       padding: 4px 9px;
       border-radius: 6px;
       border: none;
@@ -572,12 +571,11 @@
       color: #fff;
     }
 
-    /* Podium / Finale */
-    .podium-wrap {
+    #arenaApp .podium-wrap {
       text-align: center;
       padding: 16px 0;
     }
-    .podium-title {
+    #arenaApp .podium-title {
       font-size: clamp(28px, 3.5vw, 46px);
       font-weight: 900;
       background: linear-gradient(90deg, #fff, var(--gold), var(--cyan));
@@ -585,7 +583,7 @@
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
     }
-    .podium-grid {
+    #arenaApp .podium-grid {
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -593,105 +591,419 @@
       margin: 28px 0;
       flex-wrap: wrap;
     }
-    .podium-col {
+    #arenaApp .podium-col {
       min-width: 190px;
       padding: 20px 16px;
       border-radius: 18px;
       background: rgba(255,255,255,0.08);
       border: 2px solid rgba(255,255,255,0.2);
     }
-    .podium-col.rank-1 {
+    #arenaApp .podium-col.rank-1 {
       background: linear-gradient(160deg, rgba(255,209,71,0.32), rgba(255,153,0,0.14));
       border-color: var(--gold);
       transform: scale(1.08);
       box-shadow: 0 0 36px rgba(255,209,71,0.45);
     }
-    .podium-medal { font-size: 46px; }
-    .podium-name { font-size: 22px; font-weight: 900; margin: 8px 0; }
-    .podium-pts { font-size: 32px; font-weight: 900; color: var(--gold); }
+    #arenaApp .podium-medal { font-size: 46px; }
+    #arenaApp .podium-name { font-size: 22px; font-weight: 900; margin: 8px 0; }
+    #arenaApp .podium-pts { font-size: 32px; font-weight: 900; color: var(--gold); }
 
-    canvas#confettiCanvas {
+    #arenaApp canvas#confettiCanvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 20;
     }
+
+    /* ==================== PHẦN 2: VŨ TRỤ KIẾN THỨC 3D ==================== */
+    #universeApp {
+      --bg: #040714;
+      --glass: rgba(11, 19, 48, 0.84);
+      --border: rgba(86, 204, 242, 0.35);
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --red: #f87171;
+      --violet: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      z-index: 50;
+    }
+
+    #universeApp #spaceCanvasWrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      cursor: grab;
+    }
+    #universeApp #spaceCanvasWrap:active { cursor: grabbing; }
+
+    #universeApp .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    #universeApp .hud-top > * { pointer-events: auto; }
+
+    #universeApp .hud-card {
+      background: var(--glass);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    #universeApp .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    #universeApp .stat-pill span.val { color: var(--gold); font-size: 16px; }
+
+    #universeApp .hud-bottom {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    #universeApp .hud-bottom > * { pointer-events: auto; }
+
+    #universeApp .planet-dock {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--glass);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 10px;
+      border-radius: 18px;
+    }
+    #universeApp .dock-btn {
+      border: 1.5px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+    #universeApp .dock-btn:hover { border-color: var(--cyan); background: rgba(56,189,248,0.16); transform: translateY(-2px); }
+    #universeApp .dock-btn .pct { font-size: 11px; color: var(--green); }
+
+    #universeApp .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    #universeApp .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    #universeApp .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    #universeApp .btn-cyan { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    #universeApp .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1a1100; }
+    #universeApp .btn-green { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    #universeApp .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+    #universeApp .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(3, 6, 20, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    #universeApp .modal-backdrop.open { display: flex; }
+
+    #universeApp .modal-box {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #0b1332, #070c20);
+      border: 2px solid var(--cyan);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+      user-select: text;
+    }
+    #universeApp .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    #universeApp .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    #universeApp .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #universeApp .tab-btn.active {
+      background: rgba(56,189,248,0.2);
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    #universeApp .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    #universeApp .flash-card {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(56,189,248,0.25);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    #universeApp .flash-card h4 { color: var(--gold); margin-bottom: 6px; font-size: 16px; }
+    #universeApp .flash-card p { font-size: 14px; line-height: 1.5; color: #e2e8f0; }
+    #universeApp .formula-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.35);
+      color: var(--cyan);
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    #universeApp .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    #universeApp .level-card {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #universeApp .level-card.done { border-color: var(--green); }
+
+    #universeApp .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #universeApp .quiz-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(56,189,248,0.14); }
+    #universeApp .quiz-opt.ok { border-color: var(--green); background: rgba(52,211,153,0.22); }
+    #universeApp .quiz-opt.no { border-color: var(--red); background: rgba(248,113,113,0.22); }
+
+    #universeApp .badge-shelf { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    #universeApp .badge-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(251,191,36,0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
   </style>
 </head>
 <body>
-  <div class="stage-lights"></div>
-  <canvas id="confettiCanvas"></canvas>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">⚡</div>
-      <div>
-        <h1>ĐẤU TRƯỜNG TRI THỨC – CHINH PHỤC CUỐI KÌ I</h1>
-        <p>Ôn tập Khoa học tự nhiên 9 • Quang học • Điện học • Điện từ • Kim loại</p>
+  <!-- ==================== CHẾ ĐỘ 1: ĐẤU TRƯỜNG TRI THỨC ==================== -->
+  <div id="arenaApp">
+    <div class="stage-lights"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <h1>ĐẤU TRƯỜNG TRI THỨC – CHINH PHỤC CUỐI KÌ I</h1>
+          <p>Ôn tập Khoa học tự nhiên 9 • Quang học • Điện học • Điện từ • Kim loại</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="round-pill" id="roundIndicator">CHUẨN BỊ SÂN KHẤU</span>
+        <button class="btn btn-ghost" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
+        <button class="btn btn-ghost" id="btnToggleTeacher" onclick="toggleTeacherPanel()">🎛️ Bảng Giáo Viên</button>
+        <button class="btn btn-cyan" onclick="switchMode('universe')">🪐 Vũ trụ 3D</button>
+      </div>
+    </header>
+
+    <section class="scoreboard" id="scoreboard"></section>
+
+    <main class="stage with-teacher" id="mainStage">
+      <div class="card-stage" id="stageContainer"></div>
+
+      <aside class="teacher-panel" id="teacherPanel">
+        <div class="teacher-title">
+          <span>🎛️ ĐIỀU KHIỂN GIÁO VIÊN</span>
+          <span style="font-size:12px;color:var(--muted)">GV Mode</span>
+        </div>
+
+        <div class="tp-section">
+          <label>Lượt đội đang chọn (Click thẻ đội hoặc nút)</label>
+          <div class="tp-row" id="tpTeamSelector"></div>
+        </div>
+
+        <div class="tp-section">
+          <label>Đồng hồ & Trình tự câu hỏi</label>
+          <div class="tp-row">
+            <button class="tp-btn" onclick="togglePauseTimer()" id="tpPauseBtn">⏸️ Tạm dừng</button>
+            <button class="tp-btn" onclick="addTime(10)">⏱️ +10 giây</button>
+          </div>
+          <div class="tp-row">
+            <button class="tp-btn" style="background:rgba(46,229,157,0.22);border-color:var(--green)" onclick="teacherRevealAnswer()">👁️ Chốt & Hiện đáp án</button>
+            <button class="tp-btn" style="background:rgba(45,226,255,0.22);border-color:var(--cyan)" onclick="nextQuestionOrStep()">⏭️ Câu tiếp theo</button>
+          </div>
+        </div>
+
+        <div class="tp-section">
+          <label>Xác nhận chấm nhanh (Vòng 2, 3, 4 / Câu tự luận)</label>
+          <div class="tp-row">
+            <button class="tp-btn" style="background:#0da574" onclick="judgeCurrent(true)">✅ Xác nhận ĐÚNG</button>
+            <button class="tp-btn" style="background:#d63031" onclick="judgeCurrent(false)">❌ Xác nhận SAI</button>
+          </div>
+        </div>
+
+        <div class="tp-section">
+          <label>Chuyển vòng chơi nhanh</label>
+          <div class="tp-row">
+            <button class="tp-btn" onclick="jumpToRound(1)">V1</button>
+            <button class="tp-btn" onclick="jumpToRound(2)">V2</button>
+            <button class="tp-btn" onclick="jumpToRound(3)">V3</button>
+            <button class="tp-btn" onclick="jumpToRound(4)">V4</button>
+            <button class="tp-btn" style="background:rgba(255,209,71,0.25)" onclick="finishGame()">🏆 Tổng kết</button>
+          </div>
+        </div>
+
+        <div class="tp-section">
+          <label>Điều chỉnh điểm trực tiếp</label>
+          <div id="tpScoreAdjusters" style="display:grid;gap:6px;"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== CHẾ ĐỘ 2: VŨ TRỤ KIẾN THỨC 3D ==================== -->
+  <div id="universeApp" class="app-hidden">
+    <div id="spaceCanvasWrap"></div>
+
+    <div class="hud-top">
+      <div class="hud-card">
+        <div style="font-size:24px">🚀</div>
+        <div>
+          <div style="font-weight:900;font-size:16px;color:var(--cyan)">CHINH PHỤC VŨ TRỤ KIẾN THỨC 3D</div>
+          <div style="font-size:12px;color:var(--muted)" id="engineStatus">KHTN Lớp 9 • Kéo để xoay • Lăn chuột để thu phóng • Chọn hành tinh</div>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="stat-pill">⚡ Năng lượng: <span class="val" id="hudEnergy">100</span>%</div>
+        <div class="stat-pill">⭐ XP: <span class="val" id="hudXp">0</span></div>
+        <div class="stat-pill">🏅 Huy hiệu: <span class="val" id="hudBadges">0/4</span></div>
+        <button class="btn btn-cyan" style="padding:6px 12px;font-size:13px" onclick="openProfileModal()">📊 Hồ sơ & Luyện lại</button>
+        <button class="btn btn-gold" style="padding:6px 12px;font-size:13px" onclick="switchMode('arena')">⚡ Đấu trường</button>
       </div>
     </div>
-    <div class="top-actions">
-      <span class="round-pill" id="roundIndicator">CHUẨN BỊ SÂN KHẤU</span>
-      <button class="btn btn-ghost" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: BẬT</button>
-      <button class="btn btn-ghost" id="btnToggleTeacher" onclick="toggleTeacherPanel()">🎛️ Bảng Giáo Viên</button>
+
+    <div class="hud-bottom">
+      <div class="planet-dock" id="planetDock"></div>
+      <div class="hud-card" style="padding:10px 14px;">
+        <button class="btn btn-ghost" style="font-size:12px" onclick="resetProgress()">🔄 Đặt lại tiến độ</button>
+      </div>
     </div>
-  </header>
 
-  <section class="scoreboard" id="scoreboard"></section>
-
-  <main class="stage with-teacher" id="mainStage">
-    <div class="card-stage" id="stageContainer"></div>
-
-    <aside class="teacher-panel" id="teacherPanel">
-      <div class="teacher-title">
-        <span>🎛️ ĐIỀU KHIỂN GIÁO VIÊN</span>
-        <span style="font-size:12px;color:var(--muted)">GV Mode</span>
-      </div>
-
-      <div class="tp-section">
-        <label>Lượt đội đang chọn (Click thẻ đội hoặc nút)</label>
-        <div class="tp-row" id="tpTeamSelector"></div>
-      </div>
-
-      <div class="tp-section">
-        <label>Đồng hồ & Trình tự câu hỏi</label>
-        <div class="tp-row">
-          <button class="tp-btn" onclick="togglePauseTimer()" id="tpPauseBtn">⏸️ Tạm dừng</button>
-          <button class="tp-btn" onclick="addTime(10)">⏱️ +10 giây</button>
-        </div>
-        <div class="tp-row">
-          <button class="tp-btn" style="background:rgba(46,229,157,0.22);border-color:var(--green)" onclick="teacherRevealAnswer()">👁️ Chốt & Hiện đáp án</button>
-          <button class="tp-btn" style="background:rgba(45,226,255,0.22);border-color:var(--cyan)" onclick="nextQuestionOrStep()">⏭️ Câu tiếp theo</button>
-        </div>
-      </div>
-
-      <div class="tp-section">
-        <label>Xác nhận chấm nhanh (Vòng 2, 3, 4 / Câu tự luận)</label>
-        <div class="tp-row">
-          <button class="tp-btn" style="background:#0da574" onclick="judgeCurrent(true)">✅ Xác nhận ĐÚNG</button>
-          <button class="tp-btn" style="background:#d63031" onclick="judgeCurrent(false)">❌ Xác nhận SAI</button>
-        </div>
-      </div>
-
-      <div class="tp-section">
-        <label>Chuyển vòng chơi nhanh</label>
-        <div class="tp-row">
-          <button class="tp-btn" onclick="jumpToRound(1)">V1</button>
-          <button class="tp-btn" onclick="jumpToRound(2)">V2</button>
-          <button class="tp-btn" onclick="jumpToRound(3)">V3</button>
-          <button class="tp-btn" onclick="jumpToRound(4)">V4</button>
-          <button class="tp-btn" style="background:rgba(255,209,71,0.25)" onclick="finishGame()">🏆 Tổng kết</button>
-        </div>
-      </div>
-
-      <div class="tp-section">
-        <label>Điều chỉnh điểm trực tiếp</label>
-        <div id="tpScoreAdjusters" style="display:grid;gap:6px;"></div>
-      </div>
-    </aside>
-  </main>
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal-box" id="modalContent"></div>
+    </div>
+  </div>
 
   <script>
+    /* ===================== CHUYỂN ĐỔI 2 CHẾ ĐỘ KHÔNG ĐÈ NHAU ===================== */
+    let universeInitialized = false;
+    function switchMode(mode) {
+      const arena = document.getElementById('arenaApp');
+      const universe = document.getElementById('universeApp');
+      if (mode === 'universe') {
+        stopTimer();
+        arena.classList.add('app-hidden');
+        universe.classList.remove('app-hidden');
+        if (!universeInitialized) {
+          universeInitialized = true;
+          updateHUD();
+          initSpace3D();
+        } else {
+          window.dispatchEvent(new Event('resize'));
+        }
+      } else {
+        universe.classList.add('app-hidden');
+        arena.classList.remove('app-hidden');
+      }
+    }
+
     /* ===================== SOUND ENGINE (WEB AUDIO API - OFFLINE) ===================== */
     let soundEnabled = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1102,7 +1414,7 @@
 
     /* ===================== GAME STATE ===================== */
     let state = {
-      screen: "setup", // setup | round1 | round2_board | round2_q | round3 | round4 | finale
+      screen: "setup",
       teams: [
         { id: 0, name: "Đội Ánh Sáng", icon: "🌟", score: 0, ll5050: true, llClass: true, llStar: true },
         { id: 1, name: "Đội Điện Năng", icon: "⚡", score: 0, ll5050: true, llClass: true, llStar: true },
@@ -1416,7 +1728,6 @@
       const team = state.teams[state.activeTeam];
       const el = document.getElementById('stageContainer');
 
-      // Round 4 betting phase before revealing question
       if (state.screen === 'round4' && !state.betLocked) {
         stopTimer();
         el.innerHTML = `
@@ -1783,331 +2094,8 @@
     }
 
     init();
-  </script>
-</body>
-</html>
-```
 
-### Hướng dẫn tổ chức trên lớp học
-1. **Chuẩn bị**: Mở file bằng Chrome/Edge trên máy tính kết nối Tivi lớp học, nhấn `F11` để trình chiếu toàn màn hình.
-2. **Điều hành**: Giáo viên sử dụng cột **Điều khiển Giáo viên** bên phải (có thể ẩn/hiện bằng nút góc trên) để chọn đội, tạm dừng đồng hồ khi giải thích thêm, bấm **Chốt & Hiện đáp án** sau khi học sinh trả lời xong, hoặc cộng/trừ điểm linh hoạt.
-
----
-
-# PHẦN 2: VŨ TRỤ KIẾN THỨC 3D “CHINH PHỤC VŨ TRỤ KIẾN THỨC – KHTN 9”
-
-### Tính năng nổi bật (Ôn luyện cá nhân hóa – Three.js WebGL + Tự động dự phòng 3D Offline)
-- **Không gian Vũ trụ 3D tương tác**: 4 hành tinh đại diện cho 4 chuyên đề KHTN 9 HK1 chuyển động quanh ngôi sao trung tâm, có quỹ đạo, tàu không gian bay theo hành tinh được chọn, cho phép **kéo chuột xoay không gian, lăn chuột phóng to/thu nhỏ và click chọn hành tinh**. (Tích hợp Three.js WebGL qua CDN và tự động kích hoạt engine chiếu 3D thuần HTML5 Canvas nếu máy mất mạng).
-- **Kho Tri Thức & Thẻ Ghi Nhớ**: Khi chọn mỗi hành tinh, học sinh xem tóm tắt công thức, sơ đồ/mô tả trực quan trước khi làm nhiệm vụ.
-- **3 Cấp độ phân hóa trên từng hành tinh**:
-  - *Cấp 1: Củng cố nền tảng*
-  - *Cấp 2: Làm chủ kiến thức*
-  - *Cấp 3: Chinh phục vận dụng*
-- **Hệ thống Năng lượng tàu, Điểm XP, Huy hiệu, % Hoàn thành và Lưu tiến độ `localStorage`**.
-- **Trạm Luyện Lại Thông Minh**: Tự động tổng hợp kiến thức đã thành thạo, danh sách câu làm sai kèm giải thích và tạo ngay lượt **"Luyện tập lại các câu chưa hoàn thành"**.
-
-### Mã nguồn hoàn chỉnh (`chinh-phuc-vu-tru-khtn9-3d.html`)
-
-```html
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHINH PHỤC VŨ TRỤ KIẾN THỨC 3D – KHTN 9</title>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <style>
-    :root {
-      --bg: #040714;
-      --glass: rgba(11, 19, 48, 0.84);
-      --border: rgba(86, 204, 242, 0.35);
-      --cyan: #38bdf8;
-      --gold: #fbbf24;
-      --green: #34d399;
-      --red: #f87171;
-      --violet: #a78bfa;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      user-select: none;
-    }
-
-    #spaceCanvasWrap {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      cursor: grab;
-    }
-    #spaceCanvasWrap:active { cursor: grabbing; }
-
-    /* HUD Overlay */
-    .hud-top {
-      position: fixed;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      pointer-events: none;
-    }
-    .hud-top > * { pointer-events: auto; }
-
-    .hud-card {
-      background: var(--glass);
-      border: 1.5px solid var(--border);
-      backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
-    }
-    .stat-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 14px;
-    }
-    .stat-pill span.val { color: var(--gold); font-size: 16px; }
-
-    .hud-bottom {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-      pointer-events: none;
-    }
-    .hud-bottom > * { pointer-events: auto; }
-
-    .planet-dock {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--glass);
-      border: 1.5px solid var(--border);
-      backdrop-filter: blur(12px);
-      padding: 10px;
-      border-radius: 18px;
-    }
-    .dock-btn {
-      border: 1.5px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 9px 14px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      transition: all 0.2s ease;
-    }
-    .dock-btn:hover { border-color: var(--cyan); background: rgba(56,189,248,0.16); transform: translateY(-2px); }
-    .dock-btn .pct { font-size: 11px; color: var(--green); }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.15s;
-    }
-    .btn:hover:not(:disabled) { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-cyan { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1a1100; }
-    .btn-green { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
-    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-
-    /* Modal Planet Mission */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      background: rgba(3, 6, 20, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 920px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: linear-gradient(160deg, #0b1332, #070c20);
-      border: 2px solid var(--cyan);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.75);
-      user-select: text;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06);
-      color: var(--muted);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: rgba(56,189,248,0.2);
-      border-color: var(--cyan);
-      color: #fff;
-    }
-
-    /* Knowledge Cards */
-    .flash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-    .flash-card {
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(56,189,248,0.25);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .flash-card h4 { color: var(--gold); margin-bottom: 6px; font-size: 16px; }
-    .flash-card p { font-size: 14px; line-height: 1.5; color: #e2e8f0; }
-    .formula-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(0,0,0,0.35);
-      color: var(--cyan);
-      font-family: Consolas, monospace;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    /* Level Cards */
-    .level-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .level-card {
-      background: rgba(255,255,255,0.05);
-      border: 2px solid rgba(255,255,255,0.16);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .level-card.done { border-color: var(--green); }
-
-    /* Quiz UI */
-    .quiz-opt {
-      width: 100%;
-      text-align: left;
-      padding: 13px 16px;
-      margin-top: 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .quiz-opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(56,189,248,0.14); }
-    .quiz-opt.ok { border-color: var(--green); background: rgba(52,211,153,0.22); }
-    .quiz-opt.no { border-color: var(--red); background: rgba(248,113,113,0.22); }
-
-    .badge-shelf { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .badge-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(251,191,36,0.18);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-  </style>
-</head>
-<body>
-  <div id="spaceCanvasWrap"></div>
-
-  <div class="hud-top">
-    <div class="hud-card">
-      <div style="font-size:24px">🚀</div>
-      <div>
-        <div style="font-weight:900;font-size:16px;color:var(--cyan)">CHINH PHỤC VŨ TRỤ KIẾN THỨC 3D</div>
-        <div style="font-size:12px;color:var(--muted)" id="engineStatus">KHTN Lớp 9 • Kéo để xoay • Lăn chuột để thu phóng • Chọn hành tinh</div>
-      </div>
-    </div>
-
-    <div class="hud-card">
-      <div class="stat-pill">⚡ Năng lượng: <span class="val" id="hudEnergy">100</span>%</div>
-      <div class="stat-pill">⭐ XP: <span class="val" id="hudXp">0</span></div>
-      <div class="stat-pill">🏅 Huy hiệu: <span class="val" id="hudBadges">0/4</span></div>
-      <button class="btn btn-cyan" style="padding:6px 12px;font-size:13px" onclick="openProfileModal()">📊 Hồ sơ & Luyện lại</button>
-    </div>
-  </div>
-
-  <div class="hud-bottom">
-    <div class="planet-dock" id="planetDock"></div>
-    <div class="hud-card" style="padding:10px 14px;">
-      <button class="btn btn-ghost" style="font-size:12px" onclick="resetProgress()">🔄 Đặt lại tiến độ</button>
-    </div>
-  </div>
-
-  <!-- Planet / Review Modal -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-box" id="modalContent"></div>
-  </div>
-
-  <script>
-    /* ===================== KHTN 9 KNOWLEDGE & 3-LEVEL MISSIONS ===================== */
+    /* ===================== PHẦN 2: VŨ TRỤ KIẾN THỨC 3D ===================== */
     const PLANETS = [
       {
         id: "optics",
@@ -2287,7 +2275,6 @@
       }
     ];
 
-    /* ===================== PROGRESS & LOCALSTORAGE ===================== */
     const STORAGE_KEY = "khtn9_space_universe_v1";
     let progress = loadProgress();
 
@@ -2299,9 +2286,9 @@
       return {
         energy: 100,
         xp: 0,
-        completedLevels: {}, // { "optics_1": true }
-        masteredIds: [],     // ["optics_1_0"]
-        wrongLog: []         // [{ qKey, planetId, level, questionObj }]
+        completedLevels: {},
+        masteredIds: [],
+        wrongLog: []
       };
     }
 
@@ -2344,7 +2331,6 @@
       `).join('');
     }
 
-    /* ===================== 3D UNIVERSE ENGINE (THREE.JS + OFFLINE CANVAS3D FALLBACK) ===================== */
     let selectedPlanetId = "optics";
     const wrap = document.getElementById('spaceCanvasWrap');
 
@@ -2365,7 +2351,6 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       wrap.appendChild(renderer.domElement);
 
-      // Starfield
       const starGeo = new THREE.BufferGeometry();
       const starVerts = [];
       for (let i = 0; i < 1600; i++) {
@@ -2374,7 +2359,6 @@
       starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
       scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.45 })));
 
-      // Lights & Central Sun
       scene.add(new THREE.AmbientLight(0x88aaff, 0.7));
       const sunLight = new THREE.PointLight(0xffe08a, 2.5, 120);
       scene.add(sunLight);
@@ -2391,7 +2375,6 @@
       );
       scene.add(sunGlow);
 
-      // Planets + Orbit Rings
       const planetMeshes = [];
       PLANETS.forEach((p, idx) => {
         const orbitCurve = new THREE.RingGeometry(p.orbitR - 0.04, p.orbitR + 0.04, 96);
@@ -2417,7 +2400,6 @@
         planetMeshes.push({ data: p, mesh });
       });
 
-      // Spaceship
       const ship = new THREE.Group();
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.3, 12), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x38bdf8, emissiveIntensity: 0.35 }));
       body.rotation.x = Math.PI / 2;
@@ -2426,7 +2408,6 @@
       ship.add(wing);
       scene.add(ship);
 
-      // Orbit Camera Controls
       let camTheta = 0.7, camPhi = 0.95, camDist = 34;
       let isDrag = false, prevX = 0, prevY = 0, dragMoved = false;
 
@@ -2537,7 +2518,6 @@
           ctx.beginPath(); ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Sun
         const sunP = project(0, 0, 0);
         ctx.fillStyle = '#ffc83d';
         ctx.beginPath(); ctx.arc(sunP.sx, sunP.sy, 2.2 * sunP.scale, 0, Math.PI * 2); ctx.fill();
@@ -2568,8 +2548,7 @@
       loop();
     }
 
-    /* ===================== PLANET MISSION MODAL ===================== */
-    let activeQuiz = null; // { mode: 'level'|'remediate', planet, levelNum, questions, idx, score, wrongItems }
+    let activeQuiz = null;
 
     function focusAndOpen(planetId) {
       selectedPlanetId = planetId;
@@ -2806,9 +2785,7 @@
     function closeModal() {
       document.getElementById('modalBackdrop').classList.remove('open');
     }
-
-    updateHUD();
-    initSpace3D();
   </script>
 </body>
 </html>
+``
